@@ -1,0 +1,8 @@
+*
+!index.html
+!estilos/
+!estilos/style.css
+!aws-lab/
+!aws-lab/nginx.conf
+!aws-lab/health/
+!aws-lab/health/*.conf

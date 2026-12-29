@@ -1,18 +1,62 @@
-*{
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
+* { box-sizing: border-box; }
 
-}
 body {
-    background-color: rgb(192, 142, 240);
-
+    margin: 0;
+    background: #f6f5f0;
+    color: #15273a;
+    font: 1rem/1.6 system-ui, sans-serif;
 }
 
 main {
-    background-color: white;
-    width: 500px;
-    margin:auto;
-    padding:10px;
-    box-shadow: 3px 3px 5px black;
-
+    width: min(66rem, 90%);
+    margin: auto;
+    padding-bottom: 4rem;
 }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #cbcfcf;
+}
+
+a { color: #095c58; font-weight: 650; text-underline-offset: .25em; }
+a:hover { color: #143650; }
+a:focus-visible { outline: 3px solid #12675f; outline-offset: 5px; }
+
+h1 {
+    margin: clamp(2.5rem, 7vw, 5rem) 0 0;
+    font-size: clamp(2.75rem, 7vw, 5rem);
+    letter-spacing: -.055em;
+    line-height: 1.1;
+}
+
+.intro { font-size: 1.15rem; max-width: 48ch; }
+p { color: #455365; }
+
+.courses {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+}
+
+article { display: flex; flex-direction: column; }
+article a { margin-top: auto; }
+article p { margin: 0 0 1.4rem; max-width: 46ch; }
+h2 { margin: 1.1rem 0 .4rem; font-size: 1.65rem; }
+
+.preview {
+    display: grid;
+    place-items: center;
+    min-height: 12rem;
+    padding: 1rem;
+    border-radius: .75rem;
+    text-align: center;
+    font-size: clamp(.9rem, 2.3vw, 1.45rem);
+    overflow-wrap: anywhere;
+}
+
+.html { background: #173a45; color: #c9f8e3; }
+.js { background: #fbe29c; color: #362910; }
