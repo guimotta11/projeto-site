@@ -8,4 +8,10 @@ Transformei uma página estática de cursos em um catálogo executado em contêi
 
 ## Validação na AWS
 
-A implantação inicial foi concluída em `us-east-2`. O ALB serviu o catálogo e o CSS com HTTP 200, e `/health` retornou `ok`. O teste de rollback está em andamento.
+Em 29/12/2026 (UTC), a implantação em `us-east-2` atingiu o estado estável com uma tarefa saudável no Fargate. O ALB retornou HTTP 200 para o catálogo, o CSS e `/health` antes e depois do teste. O HTML e o CSS entregues correspondiam aos arquivos do repositório.
+
+Implantei a revisão 2 com uma falha na rota de saúde. O CloudWatch registrou 26 respostas HTTP 503 em `/health`. Após três falhas de tarefas, o circuit breaker do ECS iniciou o rollback automático para a revisão 1. O ECS confirmou `ROLLBACK_SUCCESSFUL`.
+
+As **154 consultas amostradas** ao catálogo público retornaram HTTP 200. A implantação com falha durou **298,376 segundos** da criação à conclusão. A reversão levou **16,589 segundos** do início do rollback à conclusão, segundo os horários registrados pelo ECS.
+
+[Evidências](aws-lab/evidence/rollback.json)

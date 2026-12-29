@@ -8,4 +8,10 @@ Transformé una página estática de cursos en un catálogo que se ejecuta en co
 
 ## Validación en AWS
 
-El despliegue inicial se completó en `us-east-2`. El ALB sirvió el catálogo y el CSS con HTTP 200 y `/health` devolvió `ok`. La prueba de reversión está en curso.
+El 29/12/2026 (UTC), el despliegue en `us-east-2` alcanzó un estado estable con una tarea saludable en Fargate. El ALB devolvió HTTP 200 para el catálogo, el CSS y `/health` antes y después de la prueba. El HTML y el CSS coincidían con los archivos del repositorio.
+
+Desplegué la revisión 2 con un fallo en la ruta de salud. CloudWatch registró 26 respuestas HTTP 503 en `/health`. Tras tres fallos de tareas, el circuit breaker de ECS inició la reversión automática a la revisión 1. ECS confirmó `ROLLBACK_SUCCESSFUL`.
+
+Las **154 solicitudes de la muestra** al catálogo público devolvieron HTTP 200. El despliegue fallido duró **298,376 segundos** desde su creación hasta su finalización. La reversión duró **16,589 segundos** desde el inicio de la reversión hasta su finalización, según las marcas de tiempo de ECS.
+
+[Evidencias](aws-lab/evidence/rollback.json)

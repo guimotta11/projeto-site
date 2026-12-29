@@ -45,9 +45,13 @@ The script samples the public catalog approximately every two seconds and checks
 
 ## AWS validation
 
-The initial deployment succeeded in `us-east-2`. The ALB served the catalog and stylesheet with HTTP 200, and `/health` returned `ok`. The rollback test is in progress.
+On December 29, 2026 (UTC), the deployment in `us-east-2` reached a steady state with one healthy Fargate task. The ALB returned HTTP 200 for the catalog, CSS and `/health` before and after the test. The served HTML and CSS matched the source files.
 
-[PR #1](https://github.com/guimotta11/projeto-site/pull/1)
+I deployed revision 2 with a failing health endpoint. CloudWatch recorded 26 HTTP 503 responses on `/health`. After three failed tasks, the ECS circuit breaker triggered an automatic rollback to revision 1. ECS reported `ROLLBACK_SUCCESSFUL`.
+
+All **154 sampled requests** to the public catalog returned HTTP 200. The full deployment took **298.376 seconds** from creation to completion. The rollback itself took **16.589 seconds** from the start of the rollback to completion, according to ECS timestamps.
+
+[Evidence](evidence/rollback.json) · [PR #1](https://github.com/guimotta11/projeto-site/pull/1)
 
 ## Remove resources
 

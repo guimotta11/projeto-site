@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-12-29T21:33:43.347720+00:00",
+  "region": "us-east-2",
+  "initial_revision": 1,
+  "failing_revision": 2,
+  "restored_revision": 1,
+  "healthy_digest": "sha256:cfcb0c84f164eb26630c4fadb9b83167b19fc3ebf67096f1a3805a908049c03f",
+  "unhealthy_digest": "sha256:9919a0c9dbb2affb6d00af7fa74d0f6578d055be83007b23cb5d9754213c8041",
+  "deployment_states_observed": [
+    "IN_PROGRESS",
+    "ROLLBACK_IN_PROGRESS",
+    "ROLLBACK_SUCCESSFUL"
+  ],
+  "deployment_seconds": 298.376,
+  "rollback_seconds": 16.589,
+  "circuit_breaker": {
+    "status": "TRIGGERED",
+    "failureCount": 3,
+    "threshold": 3
+  },
+  "http_samples": {
+    "200": 154
+  },
+  "sample_interval_seconds": 2,
+  "health_503_log_entries": 26,
+  "healthy_targets_after": 1,
+  "catalog_css_and_health_before_and_after": "passed"
+}
