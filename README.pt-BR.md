@@ -2,6 +2,8 @@
 
 # Catálogo de cursos no AWS Fargate
 
+[![Validação do laboratório ECS](https://github.com/guimotta11/projeto-site/actions/workflows/ecs-lab.yml/badge.svg?event=pull_request)](https://github.com/guimotta11/projeto-site/actions/workflows/ecs-lab.yml)
+
 Transformei uma página estática de cursos em um catálogo executado em contêineres. O Nginx serve o HTML e o CSS, o Amazon ECR armazena as imagens e o Amazon ECS executa o contêiner no AWS Fargate. Um Application Load Balancer (ALB) encaminha o tráfego para tarefas saudáveis.
 
 [Guia de implantação e rollback](aws-lab/README.pt-BR.md) · [PR #1](https://github.com/guimotta11/projeto-site/pull/1)
