@@ -16,4 +16,4 @@ Desplegué la revisión 2 con un fallo en la ruta de salud. CloudWatch registró
 
 Las **154 solicitudes de la muestra** al catálogo público devolvieron HTTP 200. El despliegue fallido duró **298,376 segundos** desde su creación hasta su finalización. La reversión duró **16,589 segundos** desde el inicio de la reversión hasta su finalización, según las marcas de tiempo de ECS.
 
-[Evidencias](aws-lab/evidence/rollback.json)
+[Evidencias](aws-lab/evidence/rollback.json) · [Informe de incidente](aws-lab/incident.es.md)

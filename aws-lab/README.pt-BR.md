@@ -51,7 +51,7 @@ Implantei a revisão 2 com uma falha na rota de saúde. O CloudWatch registrou 2
 
 As **154 consultas amostradas** ao catálogo público retornaram HTTP 200. A implantação com falha durou **298,376 segundos** da criação à conclusão. A reversão levou **16,589 segundos** do início do rollback à conclusão, segundo os horários registrados pelo ECS.
 
-[Evidências](evidence/rollback.json) · [PR #1](https://github.com/guimotta11/projeto-site/pull/1)
+[Evidências](evidence/rollback.json) · [Relato de incidente](incident.pt-BR.md) · [PR #1](https://github.com/guimotta11/projeto-site/pull/1)
 
 ## Remover recursos
 

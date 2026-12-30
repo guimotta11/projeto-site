@@ -16,4 +16,4 @@ I deployed revision 2 with a failing health endpoint. CloudWatch recorded 26 HTT
 
 All **154 sampled requests** to the public catalog returned HTTP 200. The full deployment took **298.376 seconds** from creation to completion. The rollback itself took **16.589 seconds** from the start of the rollback to completion, according to ECS timestamps.
 
-[Evidence](aws-lab/evidence/rollback.json)
+[Evidence](aws-lab/evidence/rollback.json) · [Incident report](aws-lab/incident.md)

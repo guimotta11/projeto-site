@@ -51,7 +51,7 @@ Desplegué la revisión 2 con un fallo en la ruta de salud. CloudWatch registró
 
 Las **154 solicitudes de la muestra** al catálogo público devolvieron HTTP 200. El despliegue fallido duró **298,376 segundos** desde su creación hasta su finalización. La reversión duró **16,589 segundos** desde el inicio de la reversión hasta su finalización, según las marcas de tiempo de ECS.
 
-[Evidencias](evidence/rollback.json) · [PR #1](https://github.com/guimotta11/projeto-site/pull/1)
+[Evidencias](evidence/rollback.json) · [Informe de incidente](incident.es.md) · [PR #1](https://github.com/guimotta11/projeto-site/pull/1)
 
 ## Eliminar recursos
 
