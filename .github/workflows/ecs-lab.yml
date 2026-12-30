@@ -1,0 +1,64 @@
+name: ECS lab validation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  templates:
+    name: Validate ECS and ECR templates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install CloudFormation Linter
+        run: python -m pip install cfn-lint==1.58.0
+
+      - name: Lint both CloudFormation templates
+        run: cfn-lint --regions us-east-2 --template aws-lab/template.yaml aws-lab/registry.yaml
+
+  container:
+    name: Build and test the ${{ matrix.health }} image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        health: [healthy, unhealthy]
+    env:
+      HEALTH: ${{ matrix.health }}
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install the rollback script dependency
+        run: python -m pip install boto3
+
+      - name: Build the catalog image
+        run: docker build --platform linux/amd64 --build-arg HEALTH="$HEALTH" -t "catalog:$HEALTH" .
+
+      - name: Test the running container
+        run: |
+          docker run --detach --rm --name catalog --publish 127.0.0.1:8080:8080 "catalog:$HEALTH"
+          trap 'docker stop catalog' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
+            --output /dev/null http://127.0.0.1:8080/
+          python -m unittest discover -s aws-lab -v
