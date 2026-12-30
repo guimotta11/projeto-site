@@ -58,7 +58,7 @@ jobs:
       - name: Test the running container
         run: |
           docker run --detach --rm --name catalog --publish 127.0.0.1:8080:8080 "catalog:$HEALTH"
-          trap 'docker stop catalog' EXIT
-          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
+          trap 'docker logs catalog; docker stop catalog' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --max-time 5 --retry-delay 1 \
             --output /dev/null http://127.0.0.1:8080/
           python -m unittest discover -s aws-lab -v
